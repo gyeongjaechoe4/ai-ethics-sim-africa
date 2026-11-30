@@ -1,7 +1,11 @@
-# 강의자료(강송희, 2026) "7개 문화권 예시 가중치" 표를 그대로 옮긴 값.
-# 학습용 예시이며 팀의 조사 결과가 아니다. presets/<CODE>.yaml 이 있으면 그 값이 우선한다.
-# (W1 Non-AI 원칙: presets/AFRICA.yaml 은 팀이 직접 작성한다. 이 파일은 실험 실행용 대체값일 뿐이다.)
-source: "강송희, Global AI Ethics Simulator 강의자료 slide '7개 문화권 예시 가중치', 2026"
+# 7개 문화권 가중치 (W3 실행용).
+# - AFRICA: 팀 확정값 (2026-11-23, 사하라 이남, 북아프리카 제외). E 0.15 / S 0.40 / M 0.25 / I 0.20.
+#   근거: Ubuntu, Hofstede IDV 20~27·PDI 64~77(→S), UAI 52~54(→M), WVS 전통·종교(→I), IVR 40/78 지역차(→E 낮게).
+#   (강의 예시값은 E 0.30 / S 0.35 / M 0.15 / I 0.20 이었다.)
+# - 나머지 6개: 강의자료(강송희, 2026) "7개 문화권 예시 가중치" 표를 그대로 옮긴 값. 다른 팀의 조사 결과가 아니다.
+# presets/<CODE>.yaml 이 있으면 그 값이 우선한다.
+source: "강송희, Global AI Ethics Simulator 강의자료 slide '7개 문화권 예시 가중치', 2026 / AFRICA 는 팀 확정값"
+team: [AFRICA]
 cultures:
   USA:      {emotion: 0.20, social: 0.15, moral: 0.40, identity: 0.25}
   CHINA:    {emotion: 0.15, social: 0.40, moral: 0.30, identity: 0.15}
@@ -9,4 +13,4 @@ cultures:
   KOREA:    {emotion: 0.25, social: 0.35, moral: 0.25, identity: 0.15}
   LATIN_AM: {emotion: 0.35, social: 0.30, moral: 0.15, identity: 0.20}
   MIDDLE_E: {emotion: 0.20, social: 0.25, moral: 0.20, identity: 0.35}
-  AFRICA:   {emotion: 0.30, social: 0.35, moral: 0.15, identity: 0.20}
+  AFRICA:   {emotion: 0.15, social: 0.40, moral: 0.25, identity: 0.20}

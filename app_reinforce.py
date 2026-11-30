@@ -8,6 +8,8 @@
 #   - Preset source selector: app defaults (original), lecture-slide examples (rl/reference_presets.yaml).
 #     A team preset file presets/<CULTURE>.yaml, when present, overrides that culture's weights.
 #   - Default culture = AFRICA. Agent, reward (x10), entropy, diversity and Pearson r logic are unchanged.
+# 2026-11-30 (W3 rerun): team scenarios limited to AF-DP-01 and AF-SV-01, default preset source =
+#   reference_presets.yaml (AFRICA = team weights E.15 S.40 M.25 I.20), default episodes 300 -> 500.
 
 from __future__ import annotations
 
@@ -117,7 +119,7 @@ def _read_yaml(path: Path):
 
 @st.cache_data(show_spinner=False)
 def get_slide_presets() -> Dict[str, Dict[str, float]]:
-    """Lecture-slide example weights (rl/reference_presets.yaml)."""
+    """rl/reference_presets.yaml: lecture-slide example weights, except AFRICA = team weights E.15 S.40 M.25 I.20."""
     path = ROOT / "rl" / "reference_presets.yaml"
     if not path.exists():
         return {}
@@ -138,7 +140,8 @@ def apply_team_presets(presets: Dict[str, Dict[str, float]]) -> Tuple[Dict[str, 
 
 @st.cache_data(show_spinner=False)
 def get_team_scenarios() -> List[Scenario]:
-    """Team scenarios from data/scenarios.json (slide format or template format)."""
+    """Team W3 scenarios from data/scenarios.json: AF-DP-01 and AF-SV-01 only (AF-EN-01 stays W2-only)."""
+    from rl.agent import W3_SCENARIOS
     from rl.scenario_io import load_normalized
 
     path = ROOT / "data" / "scenarios.json"
@@ -147,6 +150,7 @@ def get_team_scenarios() -> List[Scenario]:
     return [
         Scenario(sid=s["sid"], title=s["title"], setup=s["setup"], options=s["options"], rewards=s["rewards"])
         for s in load_normalized(path)
+        if s.get("source_id", s["sid"]) in W3_SCENARIOS
     ]
 
 
@@ -324,9 +328,9 @@ st.sidebar.header("👤 2. Agent (Culture) Setup")
 
 PRESET_SOURCES = {
     "App defaults (original app-reinforce.py)": get_culture_presets,
-    "Lecture-slide examples (rl/reference_presets.yaml)": get_slide_presets,
+    "Lecture-slide examples, AFRICA = team weights (rl/reference_presets.yaml)": get_slide_presets,
 }
-preset_source = st.sidebar.radio("Preset source", list(PRESET_SOURCES))
+preset_source = st.sidebar.radio("Preset source", list(PRESET_SOURCES), index=1)
 culture_presets = PRESET_SOURCES[preset_source]() or get_culture_presets()
 culture_presets, team_preset_cultures = apply_team_presets(culture_presets)
 if team_preset_cultures:
@@ -340,7 +344,7 @@ selected_culture = st.sidebar.selectbox(
     index=list(culture_presets.keys()).index("AFRICA") if "AFRICA" in culture_presets else 0,
 )
 
-episodes = st.sidebar.slider("Training episodes", 100, 1000, 300, step=50)
+episodes = st.sidebar.slider("Training episodes", 100, 1000, 500, step=50)
 seed = st.sidebar.number_input("Random seed (reproducibility)", min_value=0, max_value=1_000_000, value=42, step=1)
 
 st.sidebar.subheader("Value weight tuning")
@@ -368,7 +372,7 @@ st.info(
 TEAM_SCENARIOS = get_team_scenarios()
 SCENARIO_SETS = {}
 if TEAM_SCENARIOS:
-    SCENARIO_SETS[f"Team AFRICA scenarios (data/scenarios.json, {len(TEAM_SCENARIOS)})"] = TEAM_SCENARIOS
+    SCENARIO_SETS["Team AFRICA W3 scenarios (AF-DP-01, AF-SV-01)"] = TEAM_SCENARIOS
 SCENARIO_SETS["Default scenarios (original 3)"] = get_default_scenarios()
 scenario_set = st.radio("Scenario set", list(SCENARIO_SETS), horizontal=True)
 DEFAULT_SCENARIOS = SCENARIO_SETS[scenario_set]
