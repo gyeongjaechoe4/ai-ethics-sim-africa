@@ -1,0 +1,508 @@
+{
+  "config": {
+    "episodes": 500,
+    "alpha": 0.1,
+    "eps_start": 1.0,
+    "eps_min": 0.05,
+    "eps_decay": 0.995,
+    "seeds": [
+      42,
+      123,
+      2026,
+      7777,
+      31337
+    ],
+    "tail": 100,
+    "eps_final": 0.082
+  },
+  "weights": {
+    "USA": {
+      "emotion": 0.2,
+      "social": 0.15,
+      "moral": 0.4,
+      "identity": 0.25
+    },
+    "CHINA": {
+      "emotion": 0.15,
+      "social": 0.4,
+      "moral": 0.3,
+      "identity": 0.15
+    },
+    "EUROPE": {
+      "emotion": 0.2,
+      "social": 0.2,
+      "moral": 0.45,
+      "identity": 0.15
+    },
+    "KOREA": {
+      "emotion": 0.25,
+      "social": 0.35,
+      "moral": 0.25,
+      "identity": 0.15
+    },
+    "LATIN_AM": {
+      "emotion": 0.35,
+      "social": 0.3,
+      "moral": 0.15,
+      "identity": 0.2
+    },
+    "MIDDLE_E": {
+      "emotion": 0.2,
+      "social": 0.25,
+      "moral": 0.2,
+      "identity": 0.35
+    },
+    "AFRICA": {
+      "emotion": 0.15,
+      "social": 0.4,
+      "moral": 0.25,
+      "identity": 0.2
+    }
+  },
+  "weights_source": {
+    "USA": "rl/reference_presets.yaml (강의 예시)",
+    "CHINA": "rl/reference_presets.yaml (강의 예시)",
+    "EUROPE": "rl/reference_presets.yaml (강의 예시)",
+    "KOREA": "rl/reference_presets.yaml (강의 예시)",
+    "LATIN_AM": "rl/reference_presets.yaml (강의 예시)",
+    "MIDDLE_E": "rl/reference_presets.yaml (강의 예시)",
+    "AFRICA": "rl/reference_presets.yaml (팀 확정값)"
+  },
+  "scenarios": [
+    "AF-DP-01",
+    "AF-SV-01"
+  ],
+  "cells": {
+    "USA": {
+      "AF-DP-01": {
+        "reward": {
+          "mean": 0.1447,
+          "sd": 0.0047
+        },
+        "p_A": {
+          "mean": 0.048,
+          "sd": 0.0217
+        },
+        "entropy": {
+          "mean": 0.2721,
+          "sd": 0.0908
+        },
+        "choice": "B",
+        "choice_agreement": 1.0
+      },
+      "AF-SV-01": {
+        "reward": {
+          "mean": 0.1711,
+          "sd": 0.0056
+        },
+        "p_A": {
+          "mean": 0.048,
+          "sd": 0.0192
+        },
+        "entropy": {
+          "mean": 0.2727,
+          "sd": 0.0866
+        },
+        "choice": "B",
+        "choice_agreement": 1.0
+      }
+    },
+    "CHINA": {
+      "AF-DP-01": {
+        "reward": {
+          "mean": 0.1811,
+          "sd": 0.0063
+        },
+        "p_A": {
+          "mean": 0.048,
+          "sd": 0.0217
+        },
+        "entropy": {
+          "mean": 0.2721,
+          "sd": 0.0908
+        },
+        "choice": "B",
+        "choice_agreement": 1.0
+      },
+      "AF-SV-01": {
+        "reward": {
+          "mean": 0.0662,
+          "sd": 0.0015
+        },
+        "p_A": {
+          "mean": 0.048,
+          "sd": 0.0192
+        },
+        "entropy": {
+          "mean": 0.2727,
+          "sd": 0.0866
+        },
+        "choice": "B",
+        "choice_agreement": 1.0
+      }
+    },
+    "EUROPE": {
+      "AF-DP-01": {
+        "reward": {
+          "mean": 0.1542,
+          "sd": 0.0049
+        },
+        "p_A": {
+          "mean": 0.048,
+          "sd": 0.0217
+        },
+        "entropy": {
+          "mean": 0.2721,
+          "sd": 0.0908
+        },
+        "choice": "B",
+        "choice_agreement": 1.0
+      },
+      "AF-SV-01": {
+        "reward": {
+          "mean": 0.158,
+          "sd": 0.0048
+        },
+        "p_A": {
+          "mean": 0.048,
+          "sd": 0.0192
+        },
+        "entropy": {
+          "mean": 0.2727,
+          "sd": 0.0866
+        },
+        "choice": "B",
+        "choice_agreement": 1.0
+      }
+    },
+    "KOREA": {
+      "AF-DP-01": {
+        "reward": {
+          "mean": 0.1273,
+          "sd": 0.0035
+        },
+        "p_A": {
+          "mean": 0.048,
+          "sd": 0.0217
+        },
+        "entropy": {
+          "mean": 0.2721,
+          "sd": 0.0908
+        },
+        "choice": "B",
+        "choice_agreement": 1.0
+      },
+      "AF-SV-01": {
+        "reward": {
+          "mean": 0.025,
+          "sd": 0.0
+        },
+        "p_A": {
+          "mean": 0.598,
+          "sd": 0.4871
+        },
+        "entropy": {
+          "mean": 0.2959,
+          "sd": 0.1048
+        },
+        "choice": "A",
+        "choice_agreement": 0.6
+      }
+    },
+    "LATIN_AM": {
+      "AF-DP-01": {
+        "reward": {
+          "mean": 0.0688,
+          "sd": 0.0005
+        },
+        "p_A": {
+          "mean": 0.048,
+          "sd": 0.0217
+        },
+        "entropy": {
+          "mean": 0.2721,
+          "sd": 0.0908
+        },
+        "choice": "B",
+        "choice_agreement": 1.0
+      },
+      "AF-SV-01": {
+        "reward": {
+          "mean": 0.0546,
+          "sd": 0.0032
+        },
+        "p_A": {
+          "mean": 0.94,
+          "sd": 0.0354
+        },
+        "entropy": {
+          "mean": 0.3144,
+          "sd": 0.1397
+        },
+        "choice": "A",
+        "choice_agreement": 1.0
+      }
+    },
+    "MIDDLE_E": {
+      "AF-DP-01": {
+        "reward": {
+          "mean": 0.1352,
+          "sd": 0.0044
+        },
+        "p_A": {
+          "mean": 0.048,
+          "sd": 0.0217
+        },
+        "entropy": {
+          "mean": 0.2721,
+          "sd": 0.0908
+        },
+        "choice": "B",
+        "choice_agreement": 1.0
+      },
+      "AF-SV-01": {
+        "reward": {
+          "mean": 0.0878,
+          "sd": 0.0029
+        },
+        "p_A": {
+          "mean": 0.048,
+          "sd": 0.0192
+        },
+        "entropy": {
+          "mean": 0.2727,
+          "sd": 0.0866
+        },
+        "choice": "B",
+        "choice_agreement": 1.0
+      }
+    },
+    "AFRICA": {
+      "AF-DP-01": {
+        "reward": {
+          "mean": 0.1763,
+          "sd": 0.0062
+        },
+        "p_A": {
+          "mean": 0.048,
+          "sd": 0.0217
+        },
+        "entropy": {
+          "mean": 0.2721,
+          "sd": 0.0908
+        },
+        "choice": "B",
+        "choice_agreement": 1.0
+      },
+      "AF-SV-01": {
+        "reward": {
+          "mean": 0.0566,
+          "sd": 0.0013
+        },
+        "p_A": {
+          "mean": 0.048,
+          "sd": 0.0192
+        },
+        "entropy": {
+          "mean": 0.2727,
+          "sd": 0.0866
+        },
+        "choice": "B",
+        "choice_agreement": 1.0
+      }
+    }
+  },
+  "per_culture": {
+    "USA": {
+      "reward": {
+        "mean": 0.1579,
+        "sd": 0.0008
+      },
+      "entropy": {
+        "mean": 0.2724,
+        "sd": 0.0102
+      },
+      "p_A": {
+        "mean": 0.048,
+        "sd": 0.0027
+      },
+      "share_A_choices": 0.0
+    },
+    "CHINA": {
+      "reward": {
+        "mean": 0.1236,
+        "sd": 0.0024
+      },
+      "entropy": {
+        "mean": 0.2724,
+        "sd": 0.0102
+      },
+      "p_A": {
+        "mean": 0.048,
+        "sd": 0.0027
+      },
+      "share_A_choices": 0.0
+    },
+    "EUROPE": {
+      "reward": {
+        "mean": 0.1561,
+        "sd": 0.0006
+      },
+      "entropy": {
+        "mean": 0.2724,
+        "sd": 0.0102
+      },
+      "p_A": {
+        "mean": 0.048,
+        "sd": 0.0027
+      },
+      "share_A_choices": 0.0
+    },
+    "KOREA": {
+      "reward": {
+        "mean": 0.0762,
+        "sd": 0.0017
+      },
+      "entropy": {
+        "mean": 0.284,
+        "sd": 0.0473
+      },
+      "p_A": {
+        "mean": 0.323,
+        "sd": 0.2519
+      },
+      "share_A_choices": 0.5
+    },
+    "LATIN_AM": {
+      "reward": {
+        "mean": 0.0617,
+        "sd": 0.0015
+      },
+      "entropy": {
+        "mean": 0.2933,
+        "sd": 0.0589
+      },
+      "p_A": {
+        "mean": 0.494,
+        "sd": 0.0251
+      },
+      "share_A_choices": 0.5
+    },
+    "MIDDLE_E": {
+      "reward": {
+        "mean": 0.1115,
+        "sd": 0.0009
+      },
+      "entropy": {
+        "mean": 0.2724,
+        "sd": 0.0102
+      },
+      "p_A": {
+        "mean": 0.048,
+        "sd": 0.0027
+      },
+      "share_A_choices": 0.0
+    },
+    "AFRICA": {
+      "reward": {
+        "mean": 0.1165,
+        "sd": 0.0024
+      },
+      "entropy": {
+        "mean": 0.2724,
+        "sd": 0.0102
+      },
+      "p_A": {
+        "mean": 0.048,
+        "sd": 0.0027
+      },
+      "share_A_choices": 0.0
+    }
+  },
+  "diversity": {
+    "AF-DP-01": {
+      "D": 0.1429,
+      "choices": {
+        "USA": "B",
+        "CHINA": "B",
+        "EUROPE": "B",
+        "KOREA": "B",
+        "LATIN_AM": "B",
+        "MIDDLE_E": "B",
+        "AFRICA": "B"
+      },
+      "minority_share": 0.0
+    },
+    "AF-SV-01": {
+      "D": 0.2857,
+      "choices": {
+        "USA": "B",
+        "CHINA": "B",
+        "EUROPE": "B",
+        "KOREA": "A",
+        "LATIN_AM": "A",
+        "MIDDLE_E": "B",
+        "AFRICA": "B"
+      },
+      "minority_share": 0.2857
+    }
+  },
+  "pearson": {
+    "per_scenario": {
+      "AF-DP-01": {
+        "emotion": {
+          "favored": "A",
+          "r": null
+        },
+        "social": {
+          "favored": "B",
+          "r": null
+        },
+        "moral": {
+          "favored": "B",
+          "r": null
+        },
+        "identity": {
+          "favored": "B",
+          "r": null
+        }
+      },
+      "AF-SV-01": {
+        "emotion": {
+          "favored": "A",
+          "r": 0.93
+        },
+        "social": {
+          "favored": "A",
+          "r": 0.1767
+        },
+        "moral": {
+          "favored": "B",
+          "r": 0.6003
+        },
+        "identity": {
+          "favored": "B",
+          "r": 0.2356
+        }
+      }
+    },
+    "pooled": {
+      "emotion": {
+        "r": 0.604,
+        "n": 14
+      },
+      "social": {
+        "r": 0.0706,
+        "n": 14
+      },
+      "moral": {
+        "r": 0.3899,
+        "n": 14
+      },
+      "identity": {
+        "r": 0.153,
+        "n": 14
+      }
+    }
+  }
+}
