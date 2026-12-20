@@ -19,7 +19,7 @@ a.set(xlabel='에피소드',ylabel='보상 (10판 이동평균)'); a.set_title('
 for r,c,lab,ls in [('R2_S2_only',LG,'S2 단독 → 0.572','-'),('R3_S1S2_main',D,'S1+S2 합동 → 0.295','-'),('R1_S1_only',G,'S1 단독 → 0.017','--')]:
     band(b,np.array([d.entropy for d in L(r)]),c,lab,ls=ls)
 b.axhline(.3,ls=':',c=G,lw=1.2); b.text(500,.315,'H3 하한 0.3',ha='right',color=G,fontsize=18)
-b.set(xlabel='에피소드',ylabel='전략 엔트로피 (망설임)',ylim=(0,.72)); b.set_title('전략 엔트로피',loc='left',color='#494949',fontweight='bold'); clean(b); b.legend(frameon=False,loc='upper right')
+b.set(xlabel='에피소드',ylabel='전략 엔트로피 (망설임)',ylim=(0,.72)); b.set_title('전략 엔트로피',loc='left',color='#494949',fontweight='bold'); clean(b); b.legend(frameon=False,loc='upper right',bbox_to_anchor=(1,.78))
 fig.tight_layout(); fig.savefig('/tmp/f5/fig5_curve.png',dpi=150)
 # Fig 2
 fig,(a,b)=plt.subplots(1,2,figsize=(15.8,6.1),gridspec_kw={'width_ratios':[1.6,1]})
@@ -34,8 +34,8 @@ r=np.corrcoef(X,Y)[0,1]; a.set_xlim(-.15,1.15)
 a.set(xlabel='다양성 (0 = 한 선택만, 1 = A·B 하나씩)',ylabel='에피소드 보상'); a.set_title(f'S1+S2 합동 · 5시드 2,500판 (pooled r = {r:.2f})',loc='left',color='#494949',fontweight='bold'); clean(a)
 rs=[pd.Series(d.diversity).corr(d.reward) for d in ds]
 yb=np.arange(5)[::-1]; b.barh(yb,rs,color=LG,height=.55); 
-for y,v in zip(yb,rs): b.text(.86,y,f'{v:.3f}',va='center',ha='right',color='#494949')
+for y,v in zip(yb,rs): b.text(.94,y,f'{v:.3f}',va='center',ha='right',color='#494949')
 b.axvline(np.mean(rs),c=D,lw=1.6,ls='--'); b.text(np.mean(rs)-.02,5.0,f'평균 {np.mean(rs):.3f} ± {np.std(rs,ddof=1):.3f}',ha='right',color=D,fontsize=18)
-b.set_yticks(yb,[f'seed {s}' for s in S]); b.set(xlim=(0,.88),ylim=(-.6,5.4),xlabel='Pearson r (다양성–보상)'); b.set_title('시드별 상관',loc='left',color='#494949',fontweight='bold'); clean(b); b.grid(axis='x',color='#e3e3e3'); b.grid(axis='y',visible=False)
+b.set_yticks(yb,[f'seed {s}' for s in S]); b.set(xlim=(0,.96),ylim=(-.6,5.4),xlabel='Pearson r (다양성–보상)'); b.set_title('시드별 상관',loc='left',color='#494949',fontweight='bold'); clean(b); b.grid(axis='x',color='#e3e3e3'); b.grid(axis='y',visible=False)
 fig.tight_layout(); fig.savefig('/tmp/f5/fig5_corr.png',dpi=150)
 print(r, rs, np.mean(rs))
