@@ -18,7 +18,7 @@ a.axhline(4.4,ls='--',c=G,lw=1.2); a.text(500,4.55,'최대 4.40 = S1 B + S2 A',h
 a.set(xlabel='에피소드',ylabel='보상 (10판 이동평균)'); a.set_title('총 보상',loc='left',color='#494949',fontweight='bold'); clean(a); a.legend(frameon=False,loc='lower right')
 for r,c,lab,ls in [('R2_S2_only',LG,'S2 단독 → 0.572','-'),('R3_S1S2_main',D,'S1+S2 합동 → 0.295','-'),('R1_S1_only',G,'S1 단독 → 0.017','--')]:
     band(b,np.array([d.entropy for d in L(r)]),c,lab,ls=ls)
-b.axhline(.3,ls=':',c=G,lw=1.2); b.text(500,.315,'H3 하한 0.3',ha='right',color=G,fontsize=18)
+b.axhline(.3,ls=':',c=G,lw=1.2); b.text(300,.255,'H3 하한 0.3',ha='center',color=G,fontsize=18)
 b.set(xlabel='에피소드',ylabel='전략 엔트로피 (망설임)',ylim=(0,.72)); b.set_title('전략 엔트로피',loc='left',color='#494949',fontweight='bold'); clean(b); b.legend(frameon=False,loc='upper right',bbox_to_anchor=(1,.78))
 fig.tight_layout(); fig.savefig('/tmp/f5/fig5_curve.png',dpi=150)
 # Fig 2
